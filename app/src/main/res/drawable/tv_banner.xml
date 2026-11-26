@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Pure OLED black background -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Subtle inner card surface -->
+    <path
+        android:fillColor="#111317"
+        android:pathData="M18,18L302,18Q308,18 308,24L308,156Q308,162 302,162L18,162Q12,162 12,156L12,24Q12,18 18,18Z" />
+
+    <!-- Subtle horizontal gridlines -->
+    <path
+        android:strokeColor="#1F242D"
+        android:strokeWidth="1"
+        android:pathData="M28,60L292,60 M28,100L292,100 M28,136L292,136" />
+
+    <!-- Soft green area fill under sparkline -->
+    <path
+        android:fillColor="#1A4CAF7D"
+        android:pathData="M28,128 L66,112 L100,118 L138,88 L174,98 L216,66 L254,74 L292,42 L292,146 L28,146 Z" />
+
+    <!-- Soft green rising sparkline -->
+    <path
+        android:strokeColor="#4CAF7D"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28,128 L66,112 L100,118 L138,88 L174,98 L216,66 L254,74 L292,42" />
+
+    <!-- Endpoint highlight dot -->
+    <path
+        android:fillColor="#4CAF7D"
+        android:pathData="M292,37 A5,5 0 1,0 292,47 A5,5 0 1,0 292,37 Z" />
+
+    <!-- Minimal geometric ticker bars on top-left -->
+    <path
+        android:fillColor="#E6EAF0"
+        android:pathData="M34,36h38v6h-38z" />
+    <path
+        android:fillColor="#8C95A4"
+        android:pathData="M34,48h24v4h-24z" />
+    <path
+        android:fillColor="#4CAF7D"
+        android:pathData="M78,36h18v6h-18z" />
+</vector>
