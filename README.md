@@ -26,15 +26,37 @@ No accounts, no API keys, no wake locks — just fast 10-foot D-pad navigation o
 
 ## Build & Install
 
+### Install a Prebuilt Release APK
+
+Download the latest `stocks-tv-v*.apk` from [GitHub Releases](https://github.com/NiltonVolpato/stocks-tv/releases) and sideload it over ADB:
+
+```bash
+adb install -r stocks-tv-v1.0.0.apk
+```
+
+### Build from Source
+
 ```bash
 # Build debug APK and run unit tests
 ./gradlew assembleDebug testDebugUnitTest
 
+# Build signed release APK (requires keystore.properties or RELEASE_KEYSTORE_* env vars)
+./gradlew assembleRelease
+
 # Install on a connected Google TV / Android TV device
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/release/app-release.apk
 
 # Launch directly from ADB
 adb shell am start -n to.volpa.stockstv/.MainActivity
+```
+
+### Publishing a GitHub Release
+
+Pushing a version tag triggers [release.yml](.github/workflows/release.yml), which runs unit tests, builds a signed R8-minified APK, and attaches the APK + SHA-256 checksum to a GitHub Release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
 ```
 
 Once installed, **Stocks TV** appears natively in the Google TV apps launcher via `LEANBACK_LAUNCHER`.
